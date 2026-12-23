@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listar Questionários - STUDYFLEX</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+    <style>
+    
+    .container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    h1 {
+        color: #333;
+        margin-bottom: 20px;
+    }
+    
+    ul {
+        list-style-type: none;
+        padding: 0;
+    }
+    
+    li {
+        margin-bottom: 15px;
+    }
+    
+    .questionario-link {
+        font-weight: bold;
+        color: #3498db; /* Cor azul para os links dos questionários */
+        text-decoration: none;
+    }
+    
+    .questionario-link:hover {
+        text-decoration: underline; 
+    }
+    
+    .auth-button {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-left: 7px; 
+    }
+    
+    .auth-button.danger {
+        background-color: #e74c3c; /* Vermelho para botões de exclusão */
+        color: white;
+    }
+    
+    .auth-button:hover {
+        opacity: 0.8; /* Efeito ao passar o mouse */
+    }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">STUDYFLEX</a>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="{% url 'sobre' %}">Sobre</a></li>
+                <li><a href="https://forms.gle/ijErrUVFgyykACWy9">Contato</a></li>
+                {% if user.is_authenticated %}
+                <li>
+                    <form method="post" action="{% url 'logout' %}" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="auth-button logout-button">Logout</button>
+                    </form>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <section id="questionarios">
+        <div class="container">
+            <h1>Questionários Disponíveis</h1>
+            <ul>
+                {% for questionario in questionarios %}
+                <li>
+                    <!-- Link para responder o questionário -->
+                    <a href="{% url 'responder_questionario' questionario_id=questionario.id_questionario %}" class="questionario-link">
+                        {{ questionario.titulo }}
+                    </a>
+
+                    <!-- Botão para editar o questionário -->
+                    <a href="{% url 'editar_questionario' questionario.id_questionario %}" class="auth-button">Editar</a>
+
+                    <!-- Botão para excluir o questionário -->
+                    <form action="{% url 'excluir_questionario' questionario.id_questionario %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="auth-button danger">Excluir</button>
+                    </form>
+                </li>
+                {% empty %}
+                <li>Não há questionários disponíveis no momento.</li>
+                {% endfor %}
+            </ul>
+
+            <!-- Botão para criar novo questionário -->
+            <a href="{% url 'criar_questionario' %}" class="auth-button">Criar Novo Questionário</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 STUDYFLEX. Todos os direitos reservados.</p>
+    </footer>
+</body>
+
+</html>

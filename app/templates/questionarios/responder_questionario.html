@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responder Questionário - STUDYFLEX</title>
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+    <style>
+    
+    header .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: white;
+        text-decoration: none;
+    }
+    
+    header ul {
+        list-style: none;
+        display: flex;
+    }
+    
+    header ul li {
+        margin: 0 15px;
+    }
+    
+    header ul li a {
+        color: white;
+        text-decoration: none;
+    }
+    
+    .container {
+        max-width: 800px;
+        margin: 20px auto;
+        background-color: white;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .questionario-container {
+        margin: 20px 0;
+    }
+    
+    .pergunta {
+        margin-bottom: 20px;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 15px;
+    }
+    
+    .pergunta h3 {
+        color: #333;
+    }
+    
+    .auth-button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background-color: #3498db;
+        color: white;
+        transition: background-color 0.3s;
+    }
+    
+    .auth-button:hover {
+        background-color: #2980b9;
+    }
+    
+    footer {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #777;
+    }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">STUDYFLEX</a>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="{% url 'sobre' %}">Sobre</a></li>
+                <li><a href="https://forms.gle/ijErrUVFgyykACWy9">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="responder-questionario">
+            <div class="container">
+                <h1>Responder Questionário: {{ questionario.titulo }}</h1>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="questionario-container">
+                        {% for form in forms %}
+                            <div class="pergunta">
+                                <h3>{{ form.questao.pergunta }}</h3>
+                                <div class="respostas">
+                                    {{ form.as_p }}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <button type="submit" class="auth-button">Enviar Respostas</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 STUDYFLEX. Todos os direitos reservados.</p>
+    </footer>
+</body>
+
+</html>

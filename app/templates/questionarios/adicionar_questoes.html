@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Perguntas e Respostas - STUDYFLEX</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+    <style>.container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    h1 {
+        color: #333;
+        margin-bottom: 20px;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    .auth-button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background-color: #3498db; /* Cor do botão */
+        color: white;
+    }
+    
+    .auth-button:hover {
+        background-color: #2980b9; /* Cor ao passar o mouse */
+    }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">STUDYFLEX</a>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="{% url 'sobre' %}">Sobre</a></li>
+                <li><a href="https://forms.gle/ijErrUVFgyykACWy9">Contato</a></li>
+                {% if user.is_authenticated %}
+                <li>
+                    <form method="post" action="{% url 'logout' %}" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="auth-button logout-button">Logout</button>
+                    </form>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <section id="criar-perguntas">
+        <div class="container">
+            <h1>Criar Perguntas e Respostas</h1>
+
+            <form method="POST">
+                {% csrf_token %}
+                {% for i in num_perguntas %}
+                <div class="form-group">
+                    <label for="pergunta_{{ i }}">Pergunta {{ forloop.counter }}:</label>
+                    <input type="text" id="pergunta_{{ i }}" name="pergunta_{{ i }}" required>
+                </div>
+
+                <div class="form-group">
+                    <h3>Respostas:</h3>
+                    {% for j in "1234" %}
+                    <div>
+                        <label for="resposta_{{ i }}_{{ j }}">Resposta {{ j }}:</label>
+                        <input type="text" id="resposta_{{ i }}_{{ j }}" name="resposta_{{ i }}_{{ j }}" required>
+
+                        <label for="correta_{{ i }}_{{ j }}">Correta:</label>
+                        <input type="checkbox" id="correta_{{ i }}_{{ j }}" name="correta_{{ i }}_{{ j }}">
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+
+                <button type="submit" class="auth-button">Salvar Perguntas</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 STUDYFLEX. Todos os direitos reservados.</p>
+    </footer>
+</body>
+
+</html>

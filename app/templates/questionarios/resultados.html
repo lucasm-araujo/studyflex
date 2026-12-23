@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados - {{ questionario.titulo }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+    <style>
+        header .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 10px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        #resultados {
+            margin: 20px 0;
+        }
+
+        .container {
+            width: 80%; /* Define a largura da caixa principal */
+            max-width: 600px; /* Largura máxima para telas grandes */
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin: 0 auto; /* Centraliza a caixa */
+        }
+
+        .resposta.correta {
+            background-color: #d4edda; /* Verde claro */
+            border-left: 5px solid #28a745; /* Verde escuro para borda */
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .resposta.errada {
+            background-color: #f8d7da; /* Vermelho claro */
+            border-left: 5px solid #dc3545; /* Vermelho escuro para borda */
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .voltar-link {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        .voltar-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">STUDYFLEX</a>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/sobre">Sobre</a></li>
+                <li><a href="https://forms.gle/ijErrUVFgyykACWy9">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="resultados">
+            <div class="container">
+                <h1>Resultados de {{ questionario.titulo }}</h1>
+
+                {% if ultimas_respostas %}
+                    {% for resposta in ultimas_respostas %}
+                        <div class="resposta {% if resposta.resposta.certa_errada %}correta{% else %}errada{% endif %}">
+                            <p><strong>Pergunta:</strong> {{ resposta.resposta.questao.pergunta }}</p>
+                            <p><strong>Sua resposta:</strong> {{ resposta.resposta.texto }}</p>
+                            <p><strong>Correto:</strong> {{ resposta.resposta.certa_errada|yesno:"Sim,Não" }}</p>
+                            <p><strong>Data da Resposta:</strong> {{ resposta.data_resposta }}</p>
+                            <hr> <!-- Linha separadora para melhor visualização -->
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p>Nenhuma resposta encontrada para este questionário.</p>
+                {% endif %}
+
+                <a href="{% url 'listar_questionarios' %}" class="voltar-link">Voltar para a lista de questionários</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 STUDYFLEX. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
